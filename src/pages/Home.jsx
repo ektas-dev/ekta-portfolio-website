@@ -8,14 +8,15 @@ import Contact from "../components/Contact";
 export default function Home() {
   return (
     <div className="theme-bg overflow-hidden">
-      <section id="home">
+      <div id="home" className="scroll-mt-28">
         <Hero />
-        <About />
-         <Skills />
-         <Projects/>
-         <Experience />
-         <Contact />
-      </section>
+      </div>
+
+      <About />
+      <Skills />
+      <Projects />
+      <Experience />
+      <Contact />
     </div>
   );
 }

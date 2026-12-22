@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, Sun, Moon, Download } from "lucide-react";
@@ -20,7 +21,6 @@ export default function Navbar() {
 
   const { theme, toggleTheme } = useTheme();
 
-  // Track the section currently visible below the navbar
   useEffect(() => {
     const updateActiveSection = () => {
       const activationPoint = NAVBAR_OFFSET + 20;
@@ -47,9 +47,7 @@ export default function Navbar() {
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 5;
 
-      if (atPageBottom) {
-        currentSection = "contact";
-      }
+      if (atPageBottom) currentSection = "contact";
 
       setActiveSection(currentSection);
     };
@@ -78,7 +76,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Smooth-scroll to a homepage section
   const handleNavigation = (id) => {
     setMenuOpen(false);
 
@@ -89,7 +86,9 @@ export default function Navbar() {
     setActiveSection(id);
 
     const destination =
-      section.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET;
+      section.getBoundingClientRect().top +
+      window.scrollY -
+      NAVBAR_OFFSET;
 
     window.scrollTo({
       top: Math.max(0, destination),
@@ -99,32 +98,38 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <nav className="theme-navbar theme-border mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-5 py-3 shadow-xl backdrop-blur-xl sm:px-7">
-        {/* LOGO */}
+      <nav className="theme-navbar theme-border mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-5 py-3 shadow-lg sm:px-7">
+
+        {/* Logo */}
         <button
           type="button"
           onClick={() => handleNavigation("home")}
-          className="flex items-center gap-2"
+          className="group flex items-center gap-2"
           aria-label="Ekta - Home"
         >
-          <span className="text-2xl font-bold text-violet-500">{"</>"}</span>
-          <span className="font-display theme-text text-xl font-bold">
-            Ekta<span className="text-violet-500">.</span>
+          <span className="text-2xl font-bold text-[var(--accent)] transition-transform duration-300 group-hover:rotate-12">
+            {"</>"}
+          </span>
+
+          <span className="font-display text-xl font-bold theme-text">
+            Ekta<span className="text-[var(--accent)]">.</span>
           </span>
         </button>
 
-        {/* DESKTOP NAVIGATION */}
+        {/* Desktop Navigation */}
         <div className="hidden items-center gap-5 lg:flex xl:gap-6">
           {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleNavigation(item.id)}
-              aria-current={activeSection === item.id ? "location" : undefined}
-              className={`relative py-2 text-sm font-medium transition-colors duration-200 ${
+              aria-current={
+                activeSection === item.id ? "location" : undefined
+              }
+              className={`relative py-2 text-sm font-medium transition-colors duration-300 ${
                 activeSection === item.id
-                  ? "text-violet-500"
-                  : "theme-muted hover:text-violet-400"
+                  ? "theme-accent"
+                  : "theme-muted hover:theme-text"
               }`}
             >
               {item.label}
@@ -136,42 +141,42 @@ export default function Navbar() {
                   opacity: activeSection === item.id ? 1 : 0,
                 }}
                 transition={{ duration: 0.25 }}
-                className="absolute -bottom-1 left-0 h-0.5 w-full origin-left rounded-full bg-violet-500"
+                className="absolute -bottom-1 left-0 h-0.5 w-full origin-left rounded-full bg-[var(--accent)]"
               />
             </button>
           ))}
         </div>
 
-        {/* DESKTOP ACTIONS */}
+        {/* Desktop Actions */}
         <div className="hidden items-center gap-3 lg:flex">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="theme-card theme-border theme-text flex h-10 w-10 items-center justify-center rounded-full border transition hover:-translate-y-1 hover:border-violet-400 hover:text-violet-500"
+            className="theme-card theme-border theme-text flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:theme-accent"
           >
-            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
           <a
             href="/resume.pdf"
             download
-            className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-violet-500"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
           >
             <Download size={16} />
             Resume
           </a>
         </div>
 
-        {/* MOBILE ACTIONS */}
+        {/* Mobile Actions */}
         <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="theme-card theme-border theme-text flex h-10 w-10 items-center justify-center rounded-full border transition hover:border-violet-400 hover:text-violet-500"
+            className="theme-card theme-border theme-text flex h-10 w-10 items-center justify-center rounded-full border transition hover:border-[var(--accent)] hover:theme-accent"
           >
-            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
           <button
@@ -179,14 +184,14 @@ export default function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="theme-card theme-border theme-text flex h-10 w-10 items-center justify-center rounded-lg border transition hover:border-violet-400 hover:text-violet-500"
+            className="theme-card theme-border theme-text flex h-10 w-10 items-center justify-center rounded-lg border transition hover:border-[var(--accent)] hover:theme-accent"
           >
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
 
-      {/* MOBILE MENU */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -194,7 +199,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="theme-navbar theme-border mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border p-4 shadow-2xl backdrop-blur-xl lg:hidden"
+            className="theme-navbar theme-border mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border p-4 shadow-xl lg:hidden"
           >
             <div className="flex flex-col">
               {navItems.map((item) => (
@@ -202,10 +207,10 @@ export default function Navbar() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavigation(item.id)}
-                  className={`rounded-lg px-4 py-3 text-left text-sm font-medium transition ${
+                  className={`rounded-lg px-4 py-3 text-left text-sm font-medium transition-all duration-200 ${
                     activeSection === item.id
-                      ? "bg-violet-500/10 text-violet-500"
-                      : "theme-muted hover:bg-violet-500/5 hover:text-violet-500"
+                      ? "bg-[var(--accent-soft)] theme-accent"
+                      : "theme-muted hover:bg-[var(--accent-soft)] theme-text"
                   }`}
                 >
                   {item.label}
@@ -216,7 +221,7 @@ export default function Navbar() {
                 href="/resume.pdf"
                 download
                 onClick={() => setMenuOpen(false)}
-                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-500"
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
               >
                 <Download size={16} />
                 Download Resume
