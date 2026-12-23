@@ -2,29 +2,33 @@
 import { motion } from "motion/react";
 import { BriefcaseBusiness, GraduationCap } from "lucide-react";
 
+
+
 const experience = [
   {
     role: "Full-Stack Developer",
     organization: "Independent Development · Taskly",
     period: "APR 2026 — PRESENT",
     description:
-      "Developing a full-stack task management application using React, Java, Spring Boot and PostgreSQL, with JWT authentication and REST APIs.",
+      "Building Taskly, a full-stack task management application using React.js, Java, Spring Boot and PostgreSQL, with REST APIs, JWT authentication and role-based access control.",
   },
   {
     role: "Career Development & Technical Upskilling",
     organization: "Professional Development",
     period: "2022 — 2026",
     description:
-      "Pursued an MBA through IGNOU while preparing for competitive examinations. Resumed focused software development preparation in 2026.",
+      "Pursued an MBA through distance education while preparing for competitive examinations. Continued technical upskilling and hands-on project development to transition back into the software industry.",
   },
   {
     role: "Software Analyst",
-    organization: "Capgemini",
+    organization: "Capgemini · Digital Manufacturing – Automotive",
     period: "OCT 2020 — APR 2022",
     description:
-      "Worked on Java-based enterprise applications, enhancements, debugging and defect resolution.",
+      "Developed and enhanced enterprise application features using Java and SeedStack, including product-line display enhancements across two screens. Co-developed a Spring Batch job for historical order-data purging, contributing to the manager layer, SQL queries and backend test cases. Implemented interactive UI functionality using JavaScript, JSP, HTML and CSS, and performed unit testing with Mockito and JMockit while resolving defects and coordinating with QA teams and clients.",
   },
 ];
+
+
 
 const education = [
   {
