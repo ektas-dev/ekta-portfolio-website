@@ -51,10 +51,11 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, delay: index * 0.12 }}
-      className="theme-card theme-border group overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:shadow-xl hover:shadow-violet-900/10"
+      whileHover={{ y: -5 }}
+      className="theme-card theme-border group overflow-hidden rounded-2xl border bg-[#fffdfa]/80 shadow-[0_8px_28px_rgba(100,75,115,0.05)] transition-all duration-300 hover:border-[#c5a9d7] hover:shadow-[0_16px_35px_rgba(100,75,115,0.12)]"
     >
       {/* Project preview */}
-      <div className="relative h-44 overflow-hidden bg-violet-950/20 sm:h-48">
+      <div className="relative h-44 overflow-hidden bg-[#eee5f2] sm:h-48">
         <img
           src={project.image}
           alt={project.imageAlt}
@@ -62,15 +63,15 @@ function ProjectCard({ project, index }) {
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#30263a]/50 to-transparent" />
 
-        <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+        <span className="absolute left-4 top-4 rounded-full border border-white/60 bg-[#fffdfa]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#76558d] shadow-sm backdrop-blur-md">
           {project.type}
         </span>
 
         <ArrowUpRight
           size={19}
-          className="absolute bottom-4 right-4 text-white"
+          className="absolute bottom-4 right-4 text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
         />
       </div>
 
@@ -89,7 +90,7 @@ function ProjectCard({ project, index }) {
           {project.technologies.map((technology) => (
             <span
               key={technology}
-              className="rounded-md border theme-border bg-violet-500/[0.06] px-2.5 py-1.5 text-[11px] font-medium theme-text"
+              className="rounded-md border border-[#e5d8e9] bg-[#f4eef5] px-2.5 py-1.5 text-[11px] font-medium text-[#76558d]"
             >
               {technology}
             </span>
@@ -102,7 +103,7 @@ function ProjectCard({ project, index }) {
             href={project.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border theme-border px-3 py-2.5 text-xs font-semibold theme-text transition-all hover:border-violet-400/50 hover:bg-violet-500/10"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#dfd2e4] px-3 py-2.5 text-xs font-semibold text-[#76558d] transition-all duration-300 hover:border-[#a98abb] hover:bg-[#f0e8f3]"
           >
             <FaGithub size={16} />
             Source Code
@@ -113,13 +114,13 @@ function ProjectCard({ project, index }) {
               href={project.live}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-violet-600 px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-violet-500"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#8c69a6] px-3 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#75518f]"
             >
               Live Demo
               <ExternalLink size={14} />
             </a>
           ) : (
-            <span className="flex-1 rounded-lg border theme-border px-3 py-2.5 text-center text-xs theme-muted">
+            <span className="flex-1 rounded-lg border border-[#e5d8e9] px-3 py-2.5 text-center text-xs text-[#928599]">
               Demo coming soon
             </span>
           )}
@@ -136,8 +137,8 @@ export default function Projects() {
       className="theme-bg relative overflow-hidden px-6 py-20 sm:px-10 lg:px-16"
     >
       {/* Background decoration */}
-      <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-violet-600/10 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-fuchsia-600/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-[#dfcce9]/40 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-[#eed5df]/40 blur-[130px]" />
 
       <div className="relative mx-auto max-w-6xl">
         {/* Section heading */}
@@ -150,15 +151,15 @@ export default function Projects() {
         >
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <span className="h-px w-10 bg-violet-500" />
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+              <span className="h-px w-10 bg-[#8c69a6]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8c69a6]">
                 Featured work
               </p>
             </div>
 
             <h2 className="font-display text-4xl font-bold theme-text sm:text-5xl">
               Selected{" "}
-              <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#76518f] via-[#a17bb8] to-[#c18ba8] bg-clip-text text-transparent">
                 Projects.
               </span>
             </h2>
@@ -168,7 +169,7 @@ export default function Projects() {
             href="https://github.com/ektas-dev"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-violet-400 transition-colors hover:text-violet-300"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#8c69a6] transition-colors hover:text-[#75518f]"
           >
             View All Projects
             <ArrowUpRight size={18} />

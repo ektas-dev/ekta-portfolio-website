@@ -1,3 +1,4 @@
+
 import { motion } from "motion/react";
 import { Server, Monitor, Database, Wrench, ArrowUpRight } from "lucide-react";
 
@@ -24,20 +25,18 @@ const skillCategories = [
   {
     title: "Backend Development",
     icon: Server,
-    accent: "from-violet-500/20 to-purple-500/5",
     skills: [
       { name: "Java", icon: FaJava, color: "#F89820" },
       { name: "Spring Boot", icon: SiSpringboot, color: "#6DB33F" },
       { name: "Spring Security", text: "SS", color: "#6DB33F" },
-      { name: "REST APIs", text: "API", color: "#A78BFA" },
-      { name: "JPA", text: "JPA", color: "#A78BFA" },
+      { name: "REST APIs", text: "API", color: "#8C69A6" },
+      { name: "JPA", text: "JPA", color: "#8C69A6" },
       { name: "Hibernate", text: "H", color: "#BCA67A" },
     ],
   },
   {
     title: "Frontend Development",
     icon: Monitor,
-    accent: "from-cyan-500/15 to-violet-500/5",
     skills: [
       { name: "React.js", icon: SiReact, color: "#61DAFB" },
       { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
@@ -48,21 +47,19 @@ const skillCategories = [
   {
     title: "Databases",
     icon: Database,
-    accent: "from-emerald-500/15 to-violet-500/5",
     skills: [
       { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
       { name: "MySQL", icon: SiMysql, color: "#4479A1" },
       { name: "Oracle", icon: FaDatabase, color: "#F80000" },
-      { name: "SQL", text: "SQL", color: "#A78BFA" },
+      { name: "SQL", text: "SQL", color: "#8C69A6" },
     ],
   },
   {
     title: "Tools & Testing",
     icon: Wrench,
-    accent: "from-fuchsia-500/15 to-violet-500/5",
     skills: [
       { name: "Git", icon: SiGit, color: "#F05032" },
-      { name: "GitHub", icon: SiGithub, color: "#BDBDBD" },
+      { name: "GitHub", icon: SiGithub, color: "#24292F" },
       { name: "Maven", icon: SiApachemaven, color: "#C71A36" },
       { name: "JUnit", text: "J", color: "#25A162" },
       { name: "Postman", icon: SiPostman, color: "#FF6C37" },
@@ -80,7 +77,8 @@ function SkillItem({ skill }) {
   return (
     <motion.div
       whileHover={{ y: -3, scale: 1.02 }}
-      className="group/skill flex min-w-0 items-center gap-3 rounded-xl border border-white/5 bg-white/[0.035] px-3 py-3 transition-colors duration-300 hover:border-violet-400/30 hover:bg-violet-500/10"
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="group/skill flex min-w-0 items-center gap-3 rounded-xl border border-[#e8dce9] bg-[#faf7f9] px-3 py-3 transition-all duration-300 hover:border-[#c5a9d7] hover:bg-[#f0e8f3] hover:shadow-sm"
     >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center">
         {Icon ? (
@@ -105,9 +103,9 @@ export default function Skills() {
       id="skills"
       className="theme-bg relative overflow-hidden px-6 py-20 sm:px-10 lg:px-16"
     >
-      {/* Decorative background */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-violet-600/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-fuchsia-600/10 blur-[140px]" />
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#dfcce9]/40 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#eed5df]/40 blur-[140px]" />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Section heading */}
@@ -119,8 +117,8 @@ export default function Skills() {
           className="mb-10"
         >
           <div className="mb-3 flex items-center gap-3">
-            <span className="h-px w-10 bg-violet-500" />
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+            <span className="h-px w-10 bg-[#8c69a6]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8c69a6]">
               What I work with
             </p>
           </div>
@@ -128,7 +126,7 @@ export default function Skills() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h2 className="font-display text-4xl font-bold theme-text sm:text-5xl lg:text-6xl">
               My Technical
-              <span className="block bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-[#76518f] via-[#a17bb8] to-[#c18ba8] bg-clip-text text-transparent">
                 Arsenal.
               </span>
             </h2>
@@ -155,18 +153,16 @@ export default function Skills() {
                   duration: 0.5,
                   delay: index * 0.08,
                 }}
-                className="theme-card theme-border group relative overflow-hidden rounded-3xl border p-6 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/40 hover:shadow-2xl hover:shadow-violet-900/10 sm:p-7"
+                whileHover={{ y: -4 }}
+                className="theme-card theme-border group relative overflow-hidden rounded-3xl border bg-[#fffdfa]/75 p-6 shadow-[0_8px_28px_rgba(100,75,115,0.04)] transition-all duration-500 hover:border-[#c5a9d7] hover:shadow-[0_16px_35px_rgba(100,75,115,0.10)] sm:p-7"
               >
                 {/* Card decoration */}
-                <div
-                  className={`pointer-events-none absolute -right-20 -top-24 h-52 w-52 rounded-full bg-gradient-to-br ${category.accent} blur-3xl opacity-70 transition-opacity duration-500 group-hover:opacity-100`}
-                />
+                <div className="pointer-events-none absolute -right-20 -top-24 h-52 w-52 rounded-full bg-[#e5d6ed]/60 blur-3xl transition-opacity duration-500 group-hover:bg-[#ddc6e9]/80" />
 
                 <div className="relative">
-                  {/* Category heading */}
                   <div className="mb-5 flex items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10 text-violet-400 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#dfcce9] bg-[#f0e8f3] text-[#8c69a6] transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
                         <CategoryIcon size={22} />
                       </div>
 
@@ -177,11 +173,10 @@ export default function Skills() {
 
                     <ArrowUpRight
                       size={19}
-                      className="shrink-0 text-violet-400/50 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-violet-400"
+                      className="shrink-0 text-[#b69ac6] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#8c69a6]"
                     />
                   </div>
 
-                  {/* Technology grid */}
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {category.skills.map((skill) => (
                       <SkillItem key={skill.name} skill={skill} />
@@ -199,9 +194,9 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-12 flex flex-col items-center text-center"
+          className="mt-10 flex flex-col items-center text-center"
         >
-          <div className="mb-4 h-px w-20 bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
+          <div className="mb-4 h-px w-20 bg-gradient-to-r from-transparent via-[#a98abb] to-transparent" />
 
           <p className="font-display text-lg font-medium theme-text">
             Always learning. Always building.

@@ -49,24 +49,24 @@ function ExperienceItem({ item, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
-      whileHover={{ x: 6 }}
-      className="group border-l-2 border-white/10 py-1 pl-5 transition-all duration-300 hover:border-violet-400 sm:pl-7"
+      whileHover={{ x: 5 }}
+      className="group relative border-l-2 border-[var(--accent)]/20 py-2 pl-5 transition-colors duration-300 hover:border-[var(--accent)] sm:pl-7"
     >
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <h3 className="text-lg font-semibold theme-text transition-colors duration-300 group-hover:text-violet-400 sm:text-xl">
+        <h3 className="text-lg font-semibold theme-text transition-colors duration-300 group-hover:text-[var(--accent)] sm:text-xl">
           {item.role}
         </h3>
 
-        <span className="shrink-0 text-[11px] font-semibold tracking-wider text-violet-400">
+        <span className="shrink-0 text-[11px] font-semibold tracking-wider theme-accent">
           {item.period}
         </span>
       </div>
 
-      <p className="mt-1 text-sm theme-muted">
+      <p className="mt-1 text-sm font-medium theme-muted">
         {item.organization}
       </p>
 
-      <p className="mt-2 max-w-3xl text-sm leading-6 theme-muted">
+      <p className="mt-2 max-w-3xl text-sm leading-7 theme-muted">
         {item.description}
       </p>
     </motion.article>
@@ -80,16 +80,16 @@ function EducationItem({ item, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      whileHover={{ x: 5 }}
-      className="group flex flex-col gap-2 border-b theme-border py-5 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+      whileHover={{ x: 4 }}
+      className="group flex flex-col gap-3 border-b theme-border py-6 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
     >
       <div className="flex min-w-0 gap-4">
-        <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-400 transition-colors duration-300 group-hover:bg-violet-500/20">
+        <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] theme-accent transition-colors duration-300 group-hover:bg-[var(--accent)] group-hover:text-white">
           <GraduationCap size={21} />
         </div>
 
         <div className="min-w-0">
-          <h4 className="text-base font-semibold leading-snug theme-text transition-colors duration-300 group-hover:text-violet-400 sm:text-lg">
+          <h4 className="text-base font-semibold leading-snug theme-text transition-colors duration-300 group-hover:text-[var(--accent)] sm:text-lg">
             {item.degree}
           </h4>
 
@@ -97,7 +97,7 @@ function EducationItem({ item, index }) {
             {item.institution}
           </p>
 
-          <p className="mt-2 text-sm font-medium theme-text">
+          <p className="mt-3 text-sm font-semibold theme-text">
             {item.performance}
           </p>
 
@@ -109,7 +109,7 @@ function EducationItem({ item, index }) {
         </div>
       </div>
 
-      <span className="shrink-0 pl-14 text-xs font-semibold tracking-wider text-violet-400 sm:pl-0 sm:pt-2">
+      <span className="shrink-0 pl-14 text-xs font-semibold tracking-wider theme-accent sm:pl-0 sm:pt-2">
         {item.period}
       </span>
     </motion.article>
@@ -123,34 +123,35 @@ export default function Experience() {
       className="theme-bg scroll-mt-28 px-5 py-20 sm:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-5xl">
-
-        {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="mb-10"
+          className="mb-12"
         >
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-violet-400">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] theme-accent">
             My Journey
           </p>
 
           <h2 className="text-3xl font-bold tracking-tight theme-text sm:text-4xl">
-            Experience <span className="text-violet-400">&</span> Education
+            Experience{" "}
+            <span className="theme-accent">&</span> Education
           </h2>
         </motion.div>
 
-        {/* Experience */}
         <div>
-          <div className="mb-6 flex items-center gap-3">
-            <BriefcaseBusiness size={19} className="text-violet-400" />
+          <div className="mb-8 flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] theme-accent">
+              <BriefcaseBusiness size={19} />
+            </div>
+
             <h3 className="text-xl font-semibold theme-text">
               Experience
             </h3>
           </div>
 
-          <div className="space-y-7">
+          <div className="space-y-8">
             {experience.map((item, index) => (
               <ExperienceItem
                 key={item.role}
@@ -161,10 +162,12 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* Education */}
-        <div className="mt-14 border-t theme-border pt-10">
-          <div className="mb-6 flex items-center gap-3">
-            <GraduationCap size={21} className="text-violet-400" />
+        <div className="mt-16 border-t theme-border pt-10">
+          <div className="mb-8 flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] theme-accent">
+              <GraduationCap size={21} />
+            </div>
+
             <h3 className="text-xl font-semibold theme-text">
               Education
             </h3>
@@ -180,7 +183,6 @@ export default function Experience() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
