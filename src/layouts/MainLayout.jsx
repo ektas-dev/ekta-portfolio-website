@@ -1,17 +1,23 @@
+
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import AnimatedBackground from "../components/AnimatedBackground";
 
 export default function MainLayout() {
   return (
-    <div className="theme-bg theme-text min-h-screen">
-      <Navbar />
+    <div className="theme-bg relative isolate min-h-screen">
+      <AnimatedBackground />
 
-      <main>
-        <Outlet />
-      </main>
+      <div className="relative z-10">
+        <Navbar />
 
-      <Footer />
+        <main>
+          <Outlet />
+        </main>
+
+        <Footer />
+      </div>
     </div>
   );
 }

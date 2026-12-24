@@ -97,7 +97,8 @@ button {
 
 /* Reusable theme-aware classes */
 .theme-bg {
-  background: var(--bg-primary);
+  background-color: transparent;
+
 }
 
 .theme-section {
@@ -166,7 +167,8 @@ button {
       rgba(231, 197, 207, 0.15),
       transparent 30%
     );
-  background-color: var(--bg-primary);
+  /* background-color: var(--bg-primary); */
+  background-color: transparent;
 }
 
 /* Form elements */
@@ -212,5 +214,70 @@ textarea::placeholder {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+/* Animated pastel background */
+
+.ambient-blob {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.42;
+  will-change: transform;
+  animation: ambient-float 18s ease-in-out infinite alternate;
+}
+
+.ambient-blob-one {
+  top: 5%;
+  left: -12rem;
+  background: #c6a6df;
+}
+
+.ambient-blob-two {
+  top: 25%;
+  right: -13rem;
+  background: #e9b8ca;
+  animation-delay: -6s;
+  animation-duration: 23s;
+}
+
+.ambient-blob-three {
+  bottom: -15rem;
+  left: 28%;
+  background: #c5c0e9;
+  animation-delay: -10s;
+  animation-duration: 26s;
+}
+
+@keyframes ambient-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+
+  50% {
+    transform: translate3d(70px, 45px, 0) scale(1.15);
+  }
+
+  100% {
+    transform: translate3d(-45px, -35px, 0) scale(1);
+  }
+}
+
+[data-theme="dark"] .ambient-blob {
+  opacity: 0.18;
+}
+
+@media (max-width: 640px) {
+  .ambient-blob {
+    width: 22rem;
+    height: 22rem;
+    filter: blur(65px);
   }
 }
